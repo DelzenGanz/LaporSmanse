@@ -39,6 +39,7 @@ export default function PhotoLightbox({ images, initialIndex, isOpen, onClose }:
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isOpen, currentIndex, images.length]);
 
   if (!isOpen || images.length === 0) return null;

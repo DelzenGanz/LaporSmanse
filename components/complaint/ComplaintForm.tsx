@@ -1,5 +1,4 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
-/* eslint-disable @typescript-eslint/ban-ts-comment */
+
 'use client';
 
 import { useState } from 'react';
@@ -113,9 +112,9 @@ export default function ComplaintForm() {
       toast.success('Aduan berhasil dikirim!');
       router.push(`/aduan/sukses/${result.trackingCode}`);
 
-    } catch (error: any) {
+    } catch (error) {
       console.error('Submit error:', error);
-      toast.error(error.message || 'Terjadi kesalahan saat mengirim aduan.');
+      toast.error(error instanceof Error ? error.message : 'Terjadi kesalahan saat mengirim aduan.');
     } finally {
       setIsSubmitting(false);
       setIsConfirmOpen(false);

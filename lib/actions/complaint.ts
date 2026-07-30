@@ -1,5 +1,4 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
-/* eslint-disable @typescript-eslint/ban-ts-comment */
+
 'use server';
 
 import { headers } from 'next/headers';
@@ -12,7 +11,20 @@ function generateTrackingCode() {
   return `ADUAN-${nanoid()}`;
 }
 
-export async function submitComplaintAction(formData: any) {
+type ComplaintData = {
+  kategori: string;
+  judul: string;
+  deskripsi: string;
+  tanggal_kejadian: string;
+  waktu_kejadian?: string;
+  lokasi: string;
+  is_anonim: boolean;
+  pelapor_nama?: string;
+  pelapor_nis?: string;
+  pelapor_kelas?: string;
+};
+
+export async function submitComplaintAction(formData: ComplaintData) {
   const supabase = createServerSupabaseClient();
   
   // Get IP address for rate limiting
