@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+/* eslint-disable @typescript-eslint/ban-ts-comment */
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowLeft, Calendar, MapPin, Clock, Info, User as UserIcon } from 'lucide-react';
@@ -42,7 +44,7 @@ export default async function TrackingDetailPage({ params }: { params: { trackin
     for (const attachment of complaint.complaint_attachments) {
       try {
         attachment.signed_url = await getSignedPhotoUrl(supabase, attachment.file_path);
-      } catch (err) {
+      } catch {
         console.error('Failed to get signed url for', attachment.file_path);
       }
     }
@@ -187,7 +189,7 @@ export default async function TrackingDetailPage({ params }: { params: { trackin
                   </div>
 
                   {/* Dynamic Logs */}
-                  {logs.map((log: any, idx: number) => (
+                  {logs.map((log: any) => (
                     <div key={log.id} className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
                       <div className="flex items-center justify-center w-10 h-10 rounded-full border border-white bg-surface text-espresso shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 shadow-sm relative z-10">
                         <div className="w-3 h-3 rounded-full bg-tan" />

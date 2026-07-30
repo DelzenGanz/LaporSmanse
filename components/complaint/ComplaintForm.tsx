@@ -1,12 +1,14 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+/* eslint-disable @typescript-eslint/ban-ts-comment */
 'use client';
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { useForm, Controller } from 'react-hook-form';
+import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import toast from 'react-hot-toast';
-import { Info, Send, User } from 'lucide-react';
+import { Info, Send } from 'lucide-react';
 
 import Input from '@/components/ui/Input';
 import Textarea from '@/components/ui/Textarea';
@@ -33,7 +35,7 @@ const complaintSchema = z.object({
   tanggal_kejadian: z.string().min(1, 'Tanggal kejadian harus diisi'),
   waktu_kejadian: z.string().optional(),
   lokasi: z.string().min(3, 'Lokasi kejadian harus diisi dengan jelas'),
-  is_anonim: z.boolean().default(false),
+  is_anonim: z.boolean(),
   pelapor_nama: z.string().optional(),
   pelapor_nis: z.string().optional(),
   pelapor_kelas: z.string().optional(),

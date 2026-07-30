@@ -2,9 +2,9 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { PlusCircle, Search, Menu, X, ShieldCheck } from 'lucide-react';
+import { PlusCircle, Search, Menu, X } from 'lucide-react';
 import { useState } from 'react';
-import Button from '@/components/ui/Button';
+
 
 export default function Navbar() {
   const pathname = usePathname();

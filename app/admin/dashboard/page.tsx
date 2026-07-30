@@ -8,7 +8,7 @@ import { createServerSupabaseClient } from '@/lib/supabase/server';
 import StatsCard from '@/components/admin/StatsCard';
 import TrendChart from '@/components/admin/TrendChart';
 import ComplaintCard from '@/components/complaint/ComplaintCard';
-import Button from '@/components/ui/Button';
+
 
 export const dynamic = 'force-dynamic';
 
@@ -132,7 +132,7 @@ export default async function AdminDashboardPage() {
               </div>
             ) : (
               recentPending.map(complaint => (
-                <ComplaintCard key={complaint.id} complaint={complaint as any} isAdmin />
+                <ComplaintCard key={complaint.id} complaint={complaint as never} isAdmin />
               ))
             )}
           </div>

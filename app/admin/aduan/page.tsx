@@ -43,7 +43,7 @@ export default async function AdminAduanListPage({
     query = query.ilike('judul', `%${searchFilter}%`);
   }
 
-  const { data: complaints, error } = await query;
+  const { data: complaints } = await query;
   const aduanList = complaints || [];
 
   return (

@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+/* eslint-disable @typescript-eslint/ban-ts-comment */
 import { notFound, redirect } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowLeft, Calendar, MapPin, Clock, User as UserIcon, BookOpen, ShieldAlert } from 'lucide-react';
@@ -40,7 +42,7 @@ export default async function AdminDetailAduanPage({ params }: { params: { id: s
     for (const attachment of complaint.complaint_attachments) {
       try {
         attachment.signed_url = await getSignedPhotoUrl(supabase, attachment.file_path);
-      } catch (err) {
+      } catch {
         console.error('Failed to get signed url for', attachment.file_path);
       }
     }

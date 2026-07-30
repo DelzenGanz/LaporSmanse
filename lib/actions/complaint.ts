@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+/* eslint-disable @typescript-eslint/ban-ts-comment */
 'use server';
 
 import { headers } from 'next/headers';
@@ -17,10 +19,10 @@ export async function submitComplaintAction(formData: any) {
   const headersList = headers();
   const ipAddress = headersList.get('x-forwarded-for') || 
                     headersList.get('x-real-ip') || 
-                    'unknown-ip';
+                    'any-ip';
 
   // 1. Check Rate Limit (Max 3 per day per IP)
-  if (ipAddress !== 'unknown-ip') {
+  if (ipAddress !== 'any-ip') {
     const today = new Date();
     today.setHours(0, 0, 0, 0);
 

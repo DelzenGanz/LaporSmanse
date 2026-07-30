@@ -5,7 +5,7 @@ import { Calendar, MapPin } from 'lucide-react';
 import Card from '@/components/ui/Card';
 import Badge from '@/components/ui/Badge';
 import StatusBadge from './StatusBadge';
-import { type Complaint, STATUS_CONFIG } from '@/lib/types';
+import { type Complaint,  } from '@/lib/types';
 import { formatDate } from '@/lib/utils/formatDate';
 
 interface ComplaintCardProps {

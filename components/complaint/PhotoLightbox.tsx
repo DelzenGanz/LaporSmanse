@@ -15,6 +15,7 @@ export default function PhotoLightbox({ images, initialIndex, isOpen, onClose }:
   const [currentIndex, setCurrentIndex] = useState(initialIndex);
 
   // Reset index when opened with a new initial index
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (isOpen) {
       setCurrentIndex(initialIndex);

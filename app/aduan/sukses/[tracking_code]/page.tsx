@@ -9,7 +9,7 @@ import Button from '@/components/ui/Button';
 import Card from '@/components/ui/Card';
 
 export default function SuccessPage({ params }: { params: { tracking_code: string } }) {
-  const [copied, setCopied] = useState(false);
+  const [, setCopied] = useState(false);
 
   const copyToClipboard = () => {
     navigator.clipboard.writeText(params.tracking_code);
